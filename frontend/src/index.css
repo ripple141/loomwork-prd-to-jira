@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply text-ink;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  body {
+    @apply bg-paper font-body antialiased;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(26, 22, 18, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-amber-flame text-paper;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-paper-soft;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-faint rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-mute;
+  }
+}
+
+@layer components {
+  /* Editorial small caps label — used on section headers, field labels */
+  .eyebrow {
+    @apply font-mono text-[10px] uppercase tracking-widest text-ink-mute;
+  }
+
+  /* Rule line for editorial dividers */
+  .rule {
+    @apply border-t border-ink/15;
+  }
+
+  .rule-thick {
+    @apply border-t-2 border-ink;
+  }
+
+  /* Primary action button — sharp, amber, no rounded corners (editorial) */
+  .btn-primary {
+    @apply bg-ink text-paper px-5 py-2.5 font-mono text-xs uppercase tracking-widest
+           hover:bg-amber-flame transition-colors duration-200 disabled:opacity-40
+           disabled:cursor-not-allowed inline-flex items-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-ink/30 text-ink px-5 py-2.5 font-mono text-xs
+           uppercase tracking-widest hover:bg-ink hover:text-paper transition-colors
+           duration-200 disabled:opacity-40 disabled:cursor-not-allowed
+           inline-flex items-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-ink-mute px-3 py-1 font-mono text-[11px] uppercase
+           tracking-widest hover:text-amber-flame transition-colors;
+  }
+
+  .field {
+    @apply bg-paper-soft border-b border-ink/20 px-3 py-2 font-body text-sm
+           text-ink focus:outline-none focus:border-amber-flame transition-colors
+           w-full;
+  }
+
+  /* Card-style container with editorial border treatment */
+  .editorial-card {
+    @apply bg-paper-soft border border-ink/10;
+  }
+
+  /* Priority pills */
+  .pill {
+    @apply inline-flex items-center px-2 py-0.5 font-mono text-[10px] uppercase
+           tracking-widest border;
+  }
+  .pill-highest { @apply text-signal-stop border-signal-stop bg-signal-stop/5; }
+  .pill-high    { @apply text-amber-flame border-amber-flame bg-amber-flame/5; }
+  .pill-medium  { @apply text-ink border-ink/30 bg-ink/5; }
+  .pill-low     { @apply text-ink-mute border-ink-mute/30 bg-ink-mute/5; }
+  .pill-lowest  { @apply text-ink-faint border-ink-faint/30 bg-ink-faint/5; }
+}
+
+/* Custom keyframe for the loading dot pulse */
+@keyframes ink-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.dot-pulse > span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  margin: 0 2px;
+  animation: ink-pulse 1.2s infinite ease-in-out;
+}
+.dot-pulse > span:nth-child(2) { animation-delay: 0.15s; }
+.dot-pulse > span:nth-child(3) { animation-delay: 0.3s; }
